@@ -1,0 +1,86 @@
+{
+  "confidence": "parsed",
+  "dialect": "argparse",
+  "exclusive_groups": [],
+  "options": [
+    {
+      "choices": null,
+      "help": "show this help message and exit",
+      "hint": "plain",
+      "metavar": null,
+      "names": [
+        "-h",
+        "--help"
+      ],
+      "value": "none",
+      "value_repeatable": false
+    },
+    {
+      "choices": null,
+      "help": "Learning rate",
+      "hint": "plain",
+      "metavar": "LR",
+      "names": [
+        "--lr"
+      ],
+      "value": "required",
+      "value_repeatable": false
+    },
+    {
+      "choices": [
+        "2",
+        "4",
+        "8"
+      ],
+      "help": "Number of layers",
+      "hint": "plain",
+      "metavar": null,
+      "names": [
+        "--layers"
+      ],
+      "value": "required",
+      "value_repeatable": false
+    },
+    {
+      "choices": [
+        "relu",
+        "gelu"
+      ],
+      "help": "Activation fn",
+      "hint": "plain",
+      "metavar": null,
+      "names": [
+        "--activation"
+      ],
+      "value": "required",
+      "value_repeatable": false
+    },
+    {
+      "choices": null,
+      "help": "Where to write checkpoints",
+      "hint": "dir",
+      "metavar": "DIR",
+      "names": [
+        "-o",
+        "--output-dir"
+      ],
+      "value": "required",
+      "value_repeatable": false
+    },
+    {
+      "choices": null,
+      "help": "Training data",
+      "hint": "file",
+      "metavar": "FILE",
+      "names": [
+        "--data-file"
+      ],
+      "value": "required",
+      "value_repeatable": false
+    }
+  ],
+  "positionals": [],
+  "prog": "trainer",
+  "spec_version": 1,
+  "subcommands": {}
+}

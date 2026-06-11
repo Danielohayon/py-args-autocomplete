@@ -1,0 +1,10 @@
+usage: special [-h] [--glob {*.txt,*.json,a?c}] [--punct {a.b,x-y,u_v,$HOME}] [--spaced {hello world,foo bar}]
+
+options:
+  -h, --help            show this help message and exit
+  --glob {*.txt,*.json,a?c}
+                        Glob pattern
+  --punct {a.b,x-y,u_v,$HOME}
+                        Punctuated
+  --spaced {hello world,foo bar}
+                        Choices with spaces

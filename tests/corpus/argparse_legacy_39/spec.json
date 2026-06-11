@@ -1,0 +1,86 @@
+{
+  "confidence": "parsed",
+  "dialect": "argparse",
+  "exclusive_groups": [],
+  "options": [
+    {
+      "choices": null,
+      "help": "show this help message and exit",
+      "hint": "plain",
+      "metavar": null,
+      "names": [
+        "-h",
+        "--help"
+      ],
+      "value": "none",
+      "value_repeatable": false
+    },
+    {
+      "choices": [
+        "in1",
+        "in2"
+      ],
+      "help": "Input file name",
+      "hint": "plain",
+      "metavar": null,
+      "names": [
+        "--input"
+      ],
+      "value": "required",
+      "value_repeatable": false
+    },
+    {
+      "choices": null,
+      "help": "Output file name",
+      "hint": "plain",
+      "metavar": "OUTPUT",
+      "names": [
+        "--output"
+      ],
+      "value": "required",
+      "value_repeatable": false
+    },
+    {
+      "choices": null,
+      "help": "Increase output verbosity",
+      "hint": "plain",
+      "metavar": null,
+      "names": [
+        "--verbose"
+      ],
+      "value": "none",
+      "value_repeatable": false
+    },
+    {
+      "choices": null,
+      "help": "Path to configuration file",
+      "hint": "file",
+      "metavar": "FILE",
+      "names": [
+        "-c",
+        "--config"
+      ],
+      "value": "required",
+      "value_repeatable": false
+    },
+    {
+      "choices": [
+        "1",
+        "2",
+        "3"
+      ],
+      "help": "Level of operation",
+      "hint": "plain",
+      "metavar": null,
+      "names": [
+        "--level"
+      ],
+      "value": "required",
+      "value_repeatable": false
+    }
+  ],
+  "positionals": [],
+  "prog": "legacy.py",
+  "spec_version": 1,
+  "subcommands": {}
+}

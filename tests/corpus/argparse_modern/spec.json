@@ -1,0 +1,186 @@
+{
+  "confidence": "parsed",
+  "dialect": "argparse",
+  "exclusive_groups": [],
+  "options": [
+    {
+      "choices": null,
+      "help": "show this help message and exit",
+      "hint": "plain",
+      "metavar": null,
+      "names": [
+        "-h",
+        "--help"
+      ],
+      "value": "none",
+      "value_repeatable": false
+    },
+    {
+      "choices": null,
+      "help": "This option has a very long help message intended to test the parsing capabilities when dealing with long descriptions. The help message goes on and on, talking about various aspects of the option, when dealing with long descriptions. The help message goes on and on, talking about various aspects of the option, when dealing with long descriptions. The help message goes on and on, talking about various aspects of the option, its usage, examples, edge cases, and any other relevant information that might be useful for the user to know. its usage, examples, edge cases, and any other relevant information that might be useful for the user to know. its usage, examples, edge cases, and any other relevant information that might be useful for the user to know. It should be properly parsed and displayed without causing any issues.",
+      "hint": "plain",
+      "metavar": "STRING",
+      "names": [
+        "--string"
+      ],
+      "value": "required",
+      "value_repeatable": false
+    },
+    {
+      "choices": null,
+      "help": "Integer argument",
+      "hint": "plain",
+      "metavar": "INTEGER",
+      "names": [
+        "--integer"
+      ],
+      "value": "required",
+      "value_repeatable": false
+    },
+    {
+      "choices": null,
+      "help": "Float argument",
+      "hint": "plain",
+      "metavar": "FLOAT",
+      "names": [
+        "--float"
+      ],
+      "value": "required",
+      "value_repeatable": false
+    },
+    {
+      "choices": [
+        "red",
+        "blue",
+        "green"
+      ],
+      "help": "Color choice",
+      "hint": "plain",
+      "metavar": null,
+      "names": [
+        "--color"
+      ],
+      "value": "required",
+      "value_repeatable": false
+    },
+    {
+      "choices": [
+        "1",
+        "2",
+        "3"
+      ],
+      "help": "Level choice",
+      "hint": "plain",
+      "metavar": null,
+      "names": [
+        "--level"
+      ],
+      "value": "required",
+      "value_repeatable": false
+    },
+    {
+      "choices": null,
+      "help": "Flag argument",
+      "hint": "plain",
+      "metavar": null,
+      "names": [
+        "--verbose"
+      ],
+      "value": "none",
+      "value_repeatable": false
+    },
+    {
+      "choices": null,
+      "help": "Negative flag argument",
+      "hint": "plain",
+      "metavar": null,
+      "names": [
+        "--quiet"
+      ],
+      "value": "none",
+      "value_repeatable": false
+    },
+    {
+      "choices": null,
+      "help": "Constant store argument",
+      "hint": "plain",
+      "metavar": null,
+      "names": [
+        "--mode"
+      ],
+      "value": "none",
+      "value_repeatable": false
+    },
+    {
+      "choices": null,
+      "help": "Verbosity level (-v, -vv, -vvv)",
+      "hint": "plain",
+      "metavar": null,
+      "names": [
+        "-v",
+        "--verbosity"
+      ],
+      "value": "none",
+      "value_repeatable": false
+    },
+    {
+      "choices": null,
+      "help": "One or more files",
+      "hint": "plain",
+      "metavar": "FILES",
+      "names": [
+        "--files"
+      ],
+      "value": "required",
+      "value_repeatable": true
+    },
+    {
+      "choices": null,
+      "help": "Zero or more files",
+      "hint": "plain",
+      "metavar": "OPTIONAL_FILES",
+      "names": [
+        "--optional-files"
+      ],
+      "value": "optional",
+      "value_repeatable": true
+    },
+    {
+      "choices": null,
+      "help": "Exactly two files",
+      "hint": "plain",
+      "metavar": "EXACT_FILES",
+      "names": [
+        "--exact-files"
+      ],
+      "value": "required",
+      "value_repeatable": false
+    },
+    {
+      "choices": null,
+      "help": "Optional argument with default",
+      "hint": "plain",
+      "metavar": "OPTIONAL_ARG",
+      "names": [
+        "--optional-arg"
+      ],
+      "value": "optional",
+      "value_repeatable": false
+    },
+    {
+      "choices": null,
+      "help": "Required argument",
+      "hint": "plain",
+      "metavar": "REQUIRED",
+      "names": [
+        "--required"
+      ],
+      "value": "required",
+      "value_repeatable": false
+    }
+  ],
+  "positionals": [],
+  "prog": "comprehensive.py",
+  "spec_version": 1,
+  "subcommands": {}
+}

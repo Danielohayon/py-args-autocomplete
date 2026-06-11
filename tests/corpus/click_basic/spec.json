@@ -1,0 +1,84 @@
+{
+  "confidence": "parsed",
+  "dialect": "click",
+  "exclusive_groups": [],
+  "options": [
+    {
+      "choices": null,
+      "help": "Who to greet.",
+      "hint": "plain",
+      "metavar": "TEXT",
+      "names": [
+        "-n",
+        "--name"
+      ],
+      "value": "required",
+      "value_repeatable": false
+    },
+    {
+      "choices": null,
+      "help": "Number of greetings.",
+      "hint": "plain",
+      "metavar": "INTEGER",
+      "names": [
+        "-c",
+        "--count"
+      ],
+      "value": "required",
+      "value_repeatable": false
+    },
+    {
+      "choices": [
+        "red",
+        "green",
+        "blue"
+      ],
+      "help": "Color of the greeting.",
+      "hint": "plain",
+      "metavar": null,
+      "names": [
+        "--color"
+      ],
+      "value": "required",
+      "value_repeatable": false
+    },
+    {
+      "choices": null,
+      "help": "Shout the greeting.",
+      "hint": "plain",
+      "metavar": null,
+      "names": [
+        "--shout",
+        "--no-shout"
+      ],
+      "value": "none",
+      "value_repeatable": false
+    },
+    {
+      "choices": null,
+      "help": "Write greeting to a file.",
+      "hint": "file",
+      "metavar": "FILENAME",
+      "names": [
+        "--out"
+      ],
+      "value": "required",
+      "value_repeatable": false
+    },
+    {
+      "choices": null,
+      "help": "Show this message and exit.",
+      "hint": "plain",
+      "metavar": null,
+      "names": [
+        "--help"
+      ],
+      "value": "none",
+      "value_repeatable": false
+    }
+  ],
+  "positionals": [],
+  "prog": "greeter",
+  "spec_version": 1,
+  "subcommands": {}
+}

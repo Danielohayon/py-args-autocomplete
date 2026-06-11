@@ -1,0 +1,290 @@
+{
+  "confidence": "parsed",
+  "dialect": "unknown",
+  "exclusive_groups": [],
+  "options": [
+    {
+      "choices": null,
+      "help": "Show help.",
+      "hint": "plain",
+      "metavar": null,
+      "names": [
+        "-h",
+        "--help"
+      ],
+      "value": "none",
+      "value_repeatable": false
+    },
+    {
+      "choices": null,
+      "help": "Let unhandled exceptions propagate outside the main subroutine, instead of logging them to stderr.",
+      "hint": "plain",
+      "metavar": null,
+      "names": [
+        "--debug"
+      ],
+      "value": "none",
+      "value_repeatable": false
+    },
+    {
+      "choices": null,
+      "help": "Run pip in an isolated mode, ignoring environment variables and user configuration.",
+      "hint": "plain",
+      "metavar": null,
+      "names": [
+        "--isolated"
+      ],
+      "value": "none",
+      "value_repeatable": false
+    },
+    {
+      "choices": null,
+      "help": "Allow pip to only run in a virtual environment; exit with an error otherwise.",
+      "hint": "plain",
+      "metavar": null,
+      "names": [
+        "--require-virtualenv"
+      ],
+      "value": "none",
+      "value_repeatable": false
+    },
+    {
+      "choices": null,
+      "help": "Run pip with the specified Python interpreter.",
+      "hint": "plain",
+      "metavar": "<python>",
+      "names": [
+        "--python"
+      ],
+      "value": "required",
+      "value_repeatable": false
+    },
+    {
+      "choices": null,
+      "help": "Give more output. Option is additive, and can be used up to 3 times.",
+      "hint": "plain",
+      "metavar": null,
+      "names": [
+        "-v",
+        "--verbose"
+      ],
+      "value": "none",
+      "value_repeatable": false
+    },
+    {
+      "choices": null,
+      "help": "Show version and exit.",
+      "hint": "plain",
+      "metavar": null,
+      "names": [
+        "-V",
+        "--version"
+      ],
+      "value": "none",
+      "value_repeatable": false
+    },
+    {
+      "choices": null,
+      "help": "Give less output. Option is additive, and can be used up to 3 times (corresponding to WARNING, ERROR, and CRITICAL logging levels).",
+      "hint": "plain",
+      "metavar": null,
+      "names": [
+        "-q",
+        "--quiet"
+      ],
+      "value": "none",
+      "value_repeatable": false
+    },
+    {
+      "choices": null,
+      "help": "Path to a verbose appending log.",
+      "hint": "file",
+      "metavar": "<path>",
+      "names": [
+        "--log"
+      ],
+      "value": "required",
+      "value_repeatable": false
+    },
+    {
+      "choices": null,
+      "help": "Disable prompting for input.",
+      "hint": "plain",
+      "metavar": null,
+      "names": [
+        "--no-input"
+      ],
+      "value": "none",
+      "value_repeatable": false
+    },
+    {
+      "choices": null,
+      "help": "Enable the credential lookup via the keyring library if user input is allowed. Specify which mechanism to use [auto, disabled, import, subprocess]. (default: auto)",
+      "hint": "plain",
+      "metavar": "<keyring_provider>",
+      "names": [
+        "--keyring-provider"
+      ],
+      "value": "required",
+      "value_repeatable": false
+    },
+    {
+      "choices": null,
+      "help": "Specify a proxy in the form scheme://[user:passwd@]proxy.server:port.",
+      "hint": "plain",
+      "metavar": "<proxy>",
+      "names": [
+        "--proxy"
+      ],
+      "value": "required",
+      "value_repeatable": false
+    },
+    {
+      "choices": null,
+      "help": "Maximum attempts to establish a new HTTP connection. (default: 5)",
+      "hint": "plain",
+      "metavar": "<retries>",
+      "names": [
+        "--retries"
+      ],
+      "value": "required",
+      "value_repeatable": false
+    },
+    {
+      "choices": null,
+      "help": "Set the socket timeout (default 15 seconds).",
+      "hint": "plain",
+      "metavar": "<sec>",
+      "names": [
+        "--timeout"
+      ],
+      "value": "required",
+      "value_repeatable": false
+    },
+    {
+      "choices": null,
+      "help": "Default action when a path already exists: (s)witch, (i)gnore, (w)ipe, (b)ackup, (a)bort.",
+      "hint": "plain",
+      "metavar": "<action>",
+      "names": [
+        "--exists-action"
+      ],
+      "value": "required",
+      "value_repeatable": false
+    },
+    {
+      "choices": null,
+      "help": "Mark this host or host:port pair as trusted, even though it does not have valid or any HTTPS.",
+      "hint": "plain",
+      "metavar": "<hostname>",
+      "names": [
+        "--trusted-host"
+      ],
+      "value": "required",
+      "value_repeatable": false
+    },
+    {
+      "choices": null,
+      "help": "Path to PEM-encoded CA certificate bundle. If provided, overrides the default. See 'SSL Certificate Verification' in pip documentation for more information.",
+      "hint": "file",
+      "metavar": "<path>",
+      "names": [
+        "--cert"
+      ],
+      "value": "required",
+      "value_repeatable": false
+    },
+    {
+      "choices": null,
+      "help": "Path to SSL client certificate, a single file containing the private key and the certificate in PEM format.",
+      "hint": "file",
+      "metavar": "<path>",
+      "names": [
+        "--client-cert"
+      ],
+      "value": "required",
+      "value_repeatable": false
+    },
+    {
+      "choices": null,
+      "help": "Store the cache data in <dir>.",
+      "hint": "dir",
+      "metavar": "<dir>",
+      "names": [
+        "--cache-dir"
+      ],
+      "value": "required",
+      "value_repeatable": false
+    },
+    {
+      "choices": null,
+      "help": "Disable the cache.",
+      "hint": "plain",
+      "metavar": null,
+      "names": [
+        "--no-cache-dir"
+      ],
+      "value": "none",
+      "value_repeatable": false
+    },
+    {
+      "choices": null,
+      "help": "Don't periodically check PyPI to determine whether a new version of pip is available for download. Implied with --no- index.",
+      "hint": "plain",
+      "metavar": null,
+      "names": [
+        "--disable-pip-version-check"
+      ],
+      "value": "none",
+      "value_repeatable": false
+    },
+    {
+      "choices": null,
+      "help": "Suppress colored output.",
+      "hint": "plain",
+      "metavar": null,
+      "names": [
+        "--no-color"
+      ],
+      "value": "none",
+      "value_repeatable": false
+    },
+    {
+      "choices": null,
+      "help": "Enable new functionality, that may be backward incompatible.",
+      "hint": "plain",
+      "metavar": "<feature>",
+      "names": [
+        "--use-feature"
+      ],
+      "value": "required",
+      "value_repeatable": false
+    },
+    {
+      "choices": null,
+      "help": "Enable deprecated functionality, that will be removed in the future.",
+      "hint": "plain",
+      "metavar": "<feature>",
+      "names": [
+        "--use-deprecated"
+      ],
+      "value": "required",
+      "value_repeatable": false
+    },
+    {
+      "choices": null,
+      "help": "Maximum attempts to resume or restart an incomplete download. (default: 5)",
+      "hint": "plain",
+      "metavar": "<resume_retries>",
+      "names": [
+        "--resume-retries"
+      ],
+      "value": "required",
+      "value_repeatable": false
+    }
+  ],
+  "positionals": [],
+  "prog": "/opt/homebrew/opt/python@3.14/bin/python3.14",
+  "spec_version": 1,
+  "subcommands": {}
+}

@@ -1,0 +1,68 @@
+{
+  "confidence": "parsed",
+  "dialect": "argparse",
+  "exclusive_groups": [],
+  "options": [
+    {
+      "choices": null,
+      "help": "show this help message and exit",
+      "hint": "plain",
+      "metavar": null,
+      "names": [
+        "-h",
+        "--help"
+      ],
+      "value": "none",
+      "value_repeatable": false
+    },
+    {
+      "choices": [
+        "*.txt",
+        "*.json",
+        "a?c"
+      ],
+      "help": "Glob pattern",
+      "hint": "plain",
+      "metavar": null,
+      "names": [
+        "--glob"
+      ],
+      "value": "required",
+      "value_repeatable": false
+    },
+    {
+      "choices": [
+        "a.b",
+        "x-y",
+        "u_v",
+        "$HOME"
+      ],
+      "help": "Punctuated",
+      "hint": "plain",
+      "metavar": null,
+      "names": [
+        "--punct"
+      ],
+      "value": "required",
+      "value_repeatable": false
+    },
+    {
+      "choices": [
+        "hello world",
+        "foo bar"
+      ],
+      "help": "Choices with spaces",
+      "hint": "plain",
+      "metavar": null,
+      "names": [
+        "--spaced"
+      ],
+      "value": "required",
+      "value_repeatable": false
+    }
+  ],
+  "positionals": [],
+  "prog": "special",
+  "spec_version": 1,
+  "subcommands": {}
+}

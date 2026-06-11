@@ -1,0 +1,44 @@
+{
+  "confidence": "scraped",
+  "dialect": "unknown",
+  "exclusive_groups": [],
+  "options": [
+    {
+      "choices": null,
+      "help": "",
+      "hint": "plain",
+      "metavar": null,
+      "names": [
+        "--dry-run"
+      ],
+      "value": "none",
+      "value_repeatable": false
+    },
+    {
+      "choices": null,
+      "help": "",
+      "hint": "plain",
+      "metavar": null,
+      "names": [
+        "--fast"
+      ],
+      "value": "none",
+      "value_repeatable": false
+    },
+    {
+      "choices": null,
+      "help": "",
+      "hint": "plain",
+      "metavar": null,
+      "names": [
+        "-j"
+      ],
+      "value": "none",
+      "value_repeatable": false
+    }
+  ],
+  "positionals": [],
+  "prog": "",
+  "spec_version": 1,
+  "subcommands": {}
+}
