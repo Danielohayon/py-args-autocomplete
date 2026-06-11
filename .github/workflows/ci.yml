@@ -1,0 +1,43 @@
+name: CI
+
+on:
+  push:
+    branches: [master, v2-engine]
+  pull_request:
+
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+        python: ["3.9", "3.13"]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Install zsh (Linux)
+        if: runner.os == 'Linux'
+        run: sudo apt-get update && sudo apt-get install -y zsh
+      - name: Install package
+        run: pip install -e '.[dev]'
+      - name: Run tests
+        run: pytest tests/ -v
+      - name: Latency report
+        run: python tests/bench/bench_latency.py
+
+  bash-completion-chaining:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Install bash-completion
+        run: sudo apt-get update && sudo apt-get install -y bash-completion
+      - name: Install package
+        run: pip install -e .
+      - name: Verify complete -D chaining
+        run: bash tests/integration/test_d_chaining.sh

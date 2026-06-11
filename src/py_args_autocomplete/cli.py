@@ -214,7 +214,7 @@ def cmd_doctor(_argv) -> int:
     from py_args_autocomplete import __version__, cache
 
     print(f"py-args-autocomplete {__version__}")
-    print(f"engine python:  {os.path.realpath(sys.executable)} ({sys.version.split()[0]})")
+    print(f"engine python:  {sys.executable} ({sys.version.split()[0]})")
     directory = cache.cache_dir()
     print(f"cache dir:      {directory}")
     writable = os.access(os.path.dirname(directory) or "/", os.W_OK) or os.access(

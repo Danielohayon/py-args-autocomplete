@@ -95,6 +95,18 @@ def test_bash_completes_unique_prefix_inline(tmp_path, shell_env):
 
 
 @pytest.mark.skipif(shutil.which("bash") is None, reason="bash not available")
+def test_bash_falls_back_to_files_for_plain_values(tmp_path, shell_env):
+    file_case = REPO / "tests" / "cases" / "file_autocomplete"
+    child = spawn_bash(tmp_path, shell_env)
+    child.sendline(f"cd {file_case}")
+    child.expect_exact("PXP$")
+    # --input-file takes a free value: engine answers :1, shell lists files.
+    child.send("python3 file_autocomplete.py --input-file file\t")
+    child.expect_exact("file1.txt", timeout=TIMEOUT)
+    child.close(force=True)
+
+
+@pytest.mark.skipif(shutil.which("bash") is None, reason="bash not available")
 def test_bash_completes_choices(tmp_path, shell_env):
     child = spawn_bash(tmp_path, shell_env)
     child.send("python3 basic_case.py --input \t")
