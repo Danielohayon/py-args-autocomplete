@@ -1,150 +1,108 @@
-# py-args-autocomplete - It Just Works
+# py-args-autocomplete — It Just Works
+
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](https://opensource.org/licenses/MIT)
 
 ## Why?
+
 Ever found yourself typing `python script.py --output` and freezing... *"Was it `--output_path` or `--output_base_path`? Or maybe just `--output`?"* 😅
 
 We've all been there: hastily hitting Ctrl+C, running `python script.py --help`, only to realize your carefully crafted command is now lost to the bash history void. And of course, the moment you see the help output, you remember you also needed to set `--num-workers`.
 
-Say goodbye to that workflow! With `py-args-autocomplete`, just hit Tab and watch the magic happen. 
+`py-args-autocomplete` gives you Tab-completion for the arguments of **any** Python CLI — with zero configuration and **no changes to the target script**. Unlike `argcomplete` (which needs a marker in every script) or click's completion (which only works for click apps), it derives completions from the one interface every CLI already has: its `--help` output.
 
+## How it works
 
-## 🚀 Features
+A ~40-line shell stub asks a small Python engine for candidates on Tab. The engine resolves what you're running (a `python script.py`, a `python -m pkg`, or an installed entry point like `vllm`), runs its `--help` **once**, parses it into a completion spec, and caches the spec on disk. Every Tab after that is a ~45 ms cache hit — even for scripts that take seconds to import.
 
-`py-args-autocomplete` is a tool that provides autocompletion for arguments of any Python script. Unlike other solutions, this tool doesn't require you to modify your Python code or install additional Python packages. It works seamlessly by parsing your script's `--help` output, making it universally compatible with scripts using any argument parsing library.
+```
+$ python train.py --[Tab]
+--batch-size  --epochs  --learning-rate  --model  --num-workers  --optimizer
 
-- **Zero Configuration:** Works out of the box with any Python script that supports `--help`, regardless of the argument parsing library used.
-- **Choice Suggestions:** If an argument accepts specific choices (e.g., `--format {json,yaml,text}`), those specific options are automatically suggested.
-- **Context-Aware Completion:**
-  - Triggers when typing `--` or `-` (or after typing an argument that has set choices).
-  - Otherwise fallbacks to the defualt bash autocompletion for argument values (paths, files, etc.)
-  - Smart filtering to hide already used arguments
-- **Supports Short and Long Options:** Completes both short (`-c`) and long (`--config`) options, including handling of aliases (and if one was used knows not to suggest the other).
+$ python train.py --optimizer [Tab]
+adam  adamw  sgd
+
+$ python train.py --optimizer adam --[Tab]        # used args are filtered out
+--batch-size  --epochs  --learning-rate  --model  --num-workers
+```
+
+## ✨ Features
+
+- **Zero configuration** — works with argparse, click, typer, docopt, fire... anything with `--help`.
+- **Fast** — on-disk spec cache keyed by script mtime; warm Tab ≈ 45 ms. Scripts whose `--help` hangs or fails are negative-cached so Tab never hangs twice.
+- **venv-correct with no hooks** — the target always runs on the `python` from your *current* `PATH`; activate a venv and completions reflect it. The engine itself stays pinned to its own interpreter.
+- **bash and zsh** — native integration for both; on zsh you also get **per-option descriptions** pulled from the help text.
+- **Entry points too** — on bash ≥ 4.1 and zsh, any command with a python shebang (e.g. `vllm`, `lm_eval`, anything pip installs into your venv) is detected and completed automatically on first Tab. No registration step.
+- **Choice values** — `--mode {fast,slow}` and click's `[red|green|blue]` complete their values, including after `--mode=`.
+- **Alias-aware filtering** — using `-c` hides `--config`; `-h/--help` is never suggested.
+- **Safe by default** — a script is only executed for `--help` if it textually looks like a CLI (imports argparse/click/...); execution is sandboxed with a 3 s timeout, closed stdin, and a process-group kill.
 
 ## 📥 Installation
 
-### Quick Install
-1. Clone the repository:
-   ```bash
-   git clone https://github.com/Danielohayon/py-args-autocomplete.git
-   ```
-2. Add this line to your `~/.bashrc` file:
-   ```bash
-   source /path/to/cloned/repo/src/python_argparse_complete.sh
-   ```
-3. Reload your shell:
-   ```bash
-   source ~/.bashrc
-    ```
-
-## 🛠 Usage
-
-### Just Works
-Simply type your Python script name as you normally would, add `-` to trigger the autocompletion and press `Tab` to autocomplete:
 ```bash
-python your_script.py --[Press Tab]
-```
-### Example
-
-Consider a script with these options:
-```python
-import argparse
-
-def main():
-    parser = argparse.ArgumentParser(description='A sample script with arguments.')
-    parser.add_argument('--input', type=str, choices=["in1", "in2"], help='Input file name')
-    parser.add_argument('--output', type=str, help='Output file name')
-    parser.add_argument('--verbose', action='store_true', help='Increase output verbosity')
-    parser.add_argument('--level', type=int, choices=[1, 2, 3], help='Level of operation')
-    parser.add_argument('-c', '--config', choices=["in1", "in2", "in3"], help='Path to configuration file')
-    args = parser.parse_args()
-    print(f"Arguments received: {args}")
-
-if __name__ == "__main__":
-    main()
+pipx install py-args-autocomplete        # or: pip install --user py-args-autocomplete
 ```
 
+Then add one line to your shell config:
 
-The autocomplete behavior will be:
 ```bash
-# 1. Complete all available arguments
-$ python sample_script.py --[Tab]
---input --output --verbose --level --config
+# ~/.bashrc
+eval "$(py-args-autocomplete init bash)"
 
-# 2. Complete predefined choices
-$ python sample_script.py --input [Tab]
-in1 in2
-
-$ python sample_script.py --level [Tab]
-1 2 3
-
-# 3. Show remaining unused arguments 
-$ python sample_script.py --input in1 --verbose --level 1 --[Tab]
---config --output  
-
-# 4. Support both long and short options with choices
-$ python sample_script.py --config [Tab]
-in1 in2 in3
-
-$ python sample_script.py -c [Tab]
-in1 in2 in3
-
-$ python sample_script.py --con[Tab]
---config
-
-# 5. -c has already been used so no need to show --config
-$ python sample_script.py -c in1 --[Tab]
---input --output --verbose --level 
+# ~/.zshrc  (after compinit / after oh-my-zsh loads)
+eval "$(py-args-autocomplete init zsh)"
 ```
 
-## 🧪 Testing
+Reload your shell, and Tab away.
 
-### Running Tests
-Execute the test suite:
+> **Upgrading from v1?** Your old `source /path/to/repo/src/python_argparse_complete.sh` line keeps working — it now delegates to the engine above (install it first). `detect_venv_commands` and friends are no-ops: v2 detects venv CLIs automatically. The last pure-bash release is preserved at the `v1-legacy` tag.
+
+## 🛠 Usage notes
+
+| Environment variable | Effect |
+|---|---|
+| `PYAC_TIMEOUT` | Seconds allowed for a `--help` run on first Tab (default `3.0`) |
+| `PYAC_EXEC` | `auto` (default): run `--help` only on CLI-looking scripts; `always`; `never` |
+| `PYAC_EXCLUDE` | Space-separated commands the dynamic dispatcher must leave alone |
+| `PYAC_CACHE` | `0` disables the spec cache |
+| `PYAC_CACHE_DIR` | Cache location (default `~/.cache/py-args-autocomplete`) |
+| `PYAC_DEBUG` | `1` lets engine stderr through to the terminal |
+
+Handy commands (also available as the shorter `pyac` alias):
+
 ```bash
-./tests/master_test.sh
+py-args-autocomplete doctor                          # check your setup
+py-args-autocomplete spec -- python train.py         # show the parsed spec as JSON
+py-args-autocomplete cache list                      # what's cached, with status & age
+py-args-autocomplete cache refresh -- python train.py  # force re-parse one target
+py-args-autocomplete cache clear
 ```
-
-### Test Coverage
-The test suite covers:
-- Basic argument completion
-- Filtering to hide already used arguments
-- Choice completion
-- File path completion
-- Edge cases and error handling
 
 ## 🔍 Troubleshooting
 
-### Common Issues
-**Completion not working:**
-- Ensure the script is properly sourced in `~/.bashrc`
-- Check Python script has proper `--help` output by running `python your_script_name.py --help` which should be automatically generated for every python script using `argparse`
+- **Nothing completes:** run `py-args-autocomplete doctor`. On zsh, the eval line must come *after* `compinit` (oh-my-zsh runs it for you — put the eval after the framework loads).
+- **A script never completes:** check `python script.py --help` actually prints a help text; if your script's parser lives in an imported module, set `PYAC_EXEC=always`.
+- **Stale suggestions after editing a script:** the cache invalidates on mtime change automatically; `cache refresh` forces it.
+- **First Tab on a heavy script is slow:** that one run is the `--help` cost (bounded by `PYAC_TIMEOUT`); afterwards it's cached. A timeout is remembered for 10 minutes, so Tab won't re-hang.
+
+## 🧪 Development
+
+```bash
+python3 -m venv .venv && .venv/bin/pip install -e '.[dev]'
+.venv/bin/pytest                  # parser goldens, completer, protocol, real-shell pexpect tests
+.venv/bin/python tests/bench/bench_latency.py
+```
+
+The parser is developed against a golden corpus (`tests/corpus/<case>/help.txt` → `spec.json`). After an intentional parser change, run `pytest --update-goldens` and review the diffs. The v1 behavioral suites live on in `tests/cases/*/tests.txt` and run through the new engine.
 
 ## 🤝 Contributing
 
-We welcome contributions! Here's how you can help:
-
-1. Check out the [Project page](https://github.com/users/Danielohayon/projects/1) for open features or suggest your own ideas.
-2. Fork the repository
-3. Create a feature branch
-4. Write tests for your feature
-5. Before submitting PR, run the test suite as mentioned in [🧪 Testing](#-testing) to make sure no other features have been broken.
-6. Submit a pull request
+1. Check the [project page](https://github.com/users/Danielohayon/projects/1) for open features or suggest your own.
+2. Fork, branch, add tests (corpus cases make great PRs), and run `pytest` before submitting.
 
 ## 📄 License
 
-This project is licensed under the [MIT License](LICENSE).
+[MIT](LICENSE).
 
 ## 📫 Contact
 
 - **Email:** [ohayon.daniel4@gmail.com](mailto:ohayon.daniel4@gmail.com)
-
-## ⭐️ Support
-
-If you find this project helpful:
-- Give it a star on GitHub
-- Share it with others
-- Consider contributing
-
-
-

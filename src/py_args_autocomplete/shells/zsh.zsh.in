@@ -1,0 +1,72 @@
+# py-args-autocomplete zsh integration (rendered by `py-args-autocomplete init zsh`)
+# Native compsys: candidates carry per-option descriptions from the help text.
+# Must be eval'd AFTER compinit (oh-my-zsh and friends run it for you).
+
+if ! whence compdef >/dev/null 2>&1; then
+    print -u2 -- "py-args-autocomplete: compinit has not run yet; put this eval after compinit (or after your zsh framework loads) in ~/.zshrc"
+else
+
+__PYAC_PY="@PYTHON@"
+
+_pyac() {
+    local out directive dnum l v d
+    local -a lines vals disp extra
+
+    if [[ -n "${PYAC_DEBUG:-}" ]]; then
+        out="$("$__PYAC_PY" -m py_args_autocomplete complete --shell zsh \
+                --cword $(( CURRENT - 1 )) -- "${words[@]}")" || out=':1'
+    else
+        out="$("$__PYAC_PY" -m py_args_autocomplete complete --shell zsh \
+                --cword $(( CURRENT - 1 )) -- "${words[@]}" 2>/dev/null)" || out=':1'
+    fi
+
+    lines=("${(@f)out}")
+    directive="${lines[-1]}"
+    [[ "$directive" == :<-> ]] || directive=':1'
+    dnum="${directive#:}"
+
+    if (( dnum & 1 )); then
+        _default
+        return
+    fi
+
+    if (( ${#lines} > 1 )); then
+        for l in "${(@)lines[1,-2]}"; do
+            [[ -z "$l" || "$l" == :* ]] && continue
+            v="${l%%$'\t'*}"
+            if [[ "$l" == *$'\t'* ]]; then d="${l#*$'\t'}"; else d=""; fi
+            vals+=("$v")
+            if [[ -n "$d" ]]; then
+                disp+=("${v//:/\\:}:$d")
+            else
+                disp+=("${v//:/\\:}")
+            fi
+        done
+    fi
+
+    (( ${#vals} )) || return 1
+
+    (( dnum & 2 )) && extra+=(-S '')
+    _describe -t pyac-completions 'option' disp "${extra[@]}"
+}
+
+_pyac_default() {
+    local cmd="${words[1]}" path first
+    if [[ -n "$cmd" && " ${PYAC_EXCLUDE:-} " != *" $cmd "* ]]; then
+        path="${commands[$cmd]:-}"
+        if [[ -n "$path" && -r "$path" ]]; then
+            IFS= read -r first < "$path" 2>/dev/null || first=""
+            if [[ "$first" == '#!'*python* ]]; then
+                compdef _pyac "$cmd"
+                _pyac
+                return
+            fi
+        fi
+    fi
+    _default
+}
+
+compdef _pyac python python2 python3 python3.{6..15}
+compdef _pyac_default -default-
+
+fi

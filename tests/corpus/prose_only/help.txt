@@ -1,0 +1,5 @@
+myscript - does something useful
+
+Run it with --fast for the quick path, or pass -j to parallelize.
+There is no conventional options section in this help output, only prose
+that happens to mention flags like --dry-run and --fast inline.

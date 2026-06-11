@@ -1,0 +1,16 @@
+usage: trainer [-h] [--lr LR] [--layers {2,4,8}] [--activation {relu,gelu}] [-o DIR] [--data-file FILE]
+
+Train a model.
+
+options:
+  -h, --help            show this help message and exit
+  --lr LR               Learning rate
+
+network options:
+  --layers {2,4,8}      Number of layers
+  --activation {relu,gelu}
+                        Activation fn
+
+I/O options:
+  -o, --output-dir DIR  Where to write checkpoints
+  --data-file FILE      Training data

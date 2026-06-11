@@ -1,0 +1,14 @@
+usage: dual_option_argument.py [-h] [--input {in1,in2}] [--output OUTPUT]
+                               [--verbose] [--level {1,2,3}]
+                               [-c {in1,in2,in3}]
+
+A sample script with arguments.
+
+options:
+  -h, --help            show this help message and exit
+  --input {in1,in2}     Input file name
+  --output OUTPUT       Output file name
+  --verbose             Increase output verbosity
+  --level {1,2,3}       Level of operation
+  -c, --config {in1,in2,in3}
+                        Path to configuration file

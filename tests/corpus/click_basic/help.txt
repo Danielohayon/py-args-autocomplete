@@ -1,0 +1,11 @@
+Usage: greeter [OPTIONS] NAME
+
+  Greet someone politely.
+
+Options:
+  -n, --name TEXT          Who to greet.
+  -c, --count INTEGER      Number of greetings.
+  --color [red|green|blue]  Color of the greeting.
+  --shout / --no-shout     Shout the greeting.
+  --out FILENAME           Write greeting to a file.
+  --help                   Show this message and exit.

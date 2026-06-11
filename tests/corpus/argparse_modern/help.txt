@@ -1,0 +1,46 @@
+usage: comprehensive.py [-h] [--string STRING] [--integer INTEGER]
+                        [--float FLOAT] [--color {red,blue,green}]
+                        [--level {1,2,3}] [--verbose] [--quiet] [--mode] [-v]
+                        [--files FILES [FILES ...]]
+                        [--optional-files [OPTIONAL_FILES ...]]
+                        [--exact-files EXACT_FILES EXACT_FILES]
+                        [--optional-arg [OPTIONAL_ARG]] --required REQUIRED
+
+A comprehensive test script for argument parsing.
+
+options:
+  -h, --help            show this help message and exit
+  --string STRING       This option has a very long help message intended to
+                        test the parsing capabilities when dealing with long
+                        descriptions. The help message goes on and on, talking
+                        about various aspects of the option, when dealing with
+                        long descriptions. The help message goes on and on,
+                        talking about various aspects of the option, when
+                        dealing with long descriptions. The help message goes
+                        on and on, talking about various aspects of the
+                        option, its usage, examples, edge cases, and any other
+                        relevant information that might be useful for the user
+                        to know. its usage, examples, edge cases, and any
+                        other relevant information that might be useful for
+                        the user to know. its usage, examples, edge cases, and
+                        any other relevant information that might be useful
+                        for the user to know. It should be properly parsed and
+                        displayed without causing any issues.
+  --integer INTEGER     Integer argument
+  --float FLOAT         Float argument
+  --color {red,blue,green}
+                        Color choice
+  --level {1,2,3}       Level choice
+  --verbose             Flag argument
+  --quiet               Negative flag argument
+  --mode                Constant store argument
+  -v, --verbosity       Verbosity level (-v, -vv, -vvv)
+  --files FILES [FILES ...]
+                        One or more files
+  --optional-files [OPTIONAL_FILES ...]
+                        Zero or more files
+  --exact-files EXACT_FILES EXACT_FILES
+                        Exactly two files
+  --optional-arg [OPTIONAL_ARG]
+                        Optional argument with default
+  --required REQUIRED   Required argument

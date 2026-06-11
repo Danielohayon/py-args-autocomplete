@@ -1,0 +1,13 @@
+usage: legacy.py [-h] [--input {in1,in2}] [--output OUTPUT] [--verbose]
+                 [-c FILE] [--level {1,2,3}]
+
+A sample script running on Python 3.9 or older.
+
+optional arguments:
+  -h, --help            show this help message and exit
+  --input {in1,in2}     Input file name
+  --output OUTPUT       Output file name
+  --verbose             Increase output verbosity
+  -c FILE, --config FILE
+                        Path to configuration file
+  --level {1,2,3}       Level of operation

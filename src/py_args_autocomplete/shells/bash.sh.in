@@ -1,0 +1,126 @@
+# py-args-autocomplete bash integration (rendered by `py-args-autocomplete init bash`)
+# Engine interpreter pinned at init time; target scripts always run on the
+# python found in the *current* PATH, so venvs work with no hooks.
+#
+# bash 3.2 compatible: no associative arrays, no mapfile; compopt feature-tested.
+
+__PYAC_PY="@PYTHON@"
+
+_pyac() {
+    local out directive dnum line
+    COMPREPLY=()
+
+    if [ -n "${PYAC_DEBUG:-}" ]; then
+        out="$("$__PYAC_PY" -m py_args_autocomplete complete --shell bash \
+                --cword "$COMP_CWORD" -- "${COMP_WORDS[@]}")" || out=":1"
+    else
+        out="$("$__PYAC_PY" -m py_args_autocomplete complete --shell bash \
+                --cword "$COMP_CWORD" -- "${COMP_WORDS[@]}" 2>/dev/null)" || out=":1"
+    fi
+
+    directive="${out##*$'\n'}"
+    case "$directive" in
+        :*) dnum="${directive#:}" ;;
+        *)  dnum=1 ;;
+    esac
+    case "$dnum" in
+        ''|*[!0-9]*) dnum=1 ;;
+    esac
+
+    if [ $(( dnum & 1 )) -ne 0 ]; then
+        # Fall back to readline's default (filename) completion.
+        if type compopt >/dev/null 2>&1; then
+            compopt -o bashdefault -o default 2>/dev/null
+        fi
+        # On bash 3.2 the compspec was registered with -o default, so an empty
+        # COMPREPLY falls back to filenames on its own.
+        return 0
+    fi
+
+    while IFS= read -r line; do
+        case "$line" in
+            :*) break ;;
+            '') ;;
+            *)  COMPREPLY[${#COMPREPLY[@]}]="${line%%$'\t'*}" ;;
+        esac
+    done <<< "$out"
+
+    if [ $(( dnum & 2 )) -ne 0 ] && type compopt >/dev/null 2>&1; then
+        compopt -o nospace 2>/dev/null
+    fi
+    return 0
+}
+
+# --- registration -----------------------------------------------------------
+
+__pyac_register() {
+    # bash >= 4.0 has compopt: fallback is signaled per-completion, so do not
+    # register -o default (it would turn "no matching options" into file spam).
+    if type compopt >/dev/null 2>&1; then
+        complete -F _pyac -- "$1" 2>/dev/null
+    else
+        complete -o default -o bashdefault -F _pyac -- "$1" 2>/dev/null
+    fi
+}
+
+__pyac_cmds="python python2 python3"
+for __pyac_v in 6 7 8 9 10 11 12 13 14 15; do
+    __pyac_cmds="$__pyac_cmds python3.$__pyac_v"
+done
+for __pyac_c in $__pyac_cmds; do
+    __pyac_register "$__pyac_c"
+done
+unset __pyac_cmds __pyac_v __pyac_c
+
+# --- dynamic dispatch for python entry points (bash >= 4.1) ------------------
+# On first Tab for an unknown command, sniff its shebang; if it's a python
+# script, bind our completer and ask bash to retry (the return-124 protocol).
+# Otherwise chain to whatever default loader was installed before us
+# (typically bash-completion's). Opt out per command: PYAC_EXCLUDE="aws gcloud".
+
+if [ -n "${BASH_VERSINFO:-}" ] && { [ "${BASH_VERSINFO[0]}" -gt 4 ] || { [ "${BASH_VERSINFO[0]}" -eq 4 ] && [ "${BASH_VERSINFO[1]}" -ge 1 ]; }; }; then
+
+    __pyac_prev_default=""
+    __pyac_capture_prev() {
+        local prev
+        prev="$(complete -p -D 2>/dev/null)" || return 0
+        case "$prev" in
+            *"-F "*)
+                prev="${prev#*-F }"
+                prev="${prev%% *}"
+                if [ "$prev" != "_pyac_default" ]; then
+                    __pyac_prev_default="$prev"
+                fi
+                ;;
+        esac
+    }
+    __pyac_capture_prev
+    unset -f __pyac_capture_prev
+
+    _pyac_default() {
+        local cmd="$1" path first
+        case " ${PYAC_EXCLUDE:-} " in
+            *" $cmd "*) : ;;
+            *)
+                path="$(type -P -- "$cmd" 2>/dev/null)"
+                if [ -n "$path" ] && [ -r "$path" ]; then
+                    IFS= read -r first < "$path" 2>/dev/null || first=""
+                    case "$first" in
+                        '#!'*python*)
+                            __pyac_register "$cmd"
+                            return 124
+                            ;;
+                    esac
+                fi
+                ;;
+        esac
+        if [ -n "$__pyac_prev_default" ] && declare -F "$__pyac_prev_default" >/dev/null 2>&1; then
+            "$__pyac_prev_default" "$@"
+            return $?
+        fi
+        COMPREPLY=()
+        return 0
+    }
+
+    complete -o bashdefault -o default -F _pyac_default -D
+fi
