@@ -34,6 +34,7 @@ $ python train.py --optimizer adam --[Tab]        # used args are filtered out
 - **Entry points too** — on bash ≥ 4.1 and zsh, any command with a python shebang (e.g. `vllm`, `lm_eval`, anything pip installs into your venv) is detected and completed automatically on first Tab. No registration step.
 - **Choice values** — `--mode {fast,slow}` and click's `[red|green|blue]` complete their values, including after `--mode=`.
 - **Alias-aware filtering** — using `-c` hides `--config`; `-h/--help` is never suggested.
+- **Mutually exclusive options** — when argparse shows `[--production | --development]` in usage, choosing either flag hides the other from completion.
 - **Safe by default** — a script is only executed for `--help` if it textually looks like a CLI (imports argparse/click/...); execution is sandboxed with a 3 s timeout, closed stdin, and a process-group kill.
 
 ## 📥 Installation

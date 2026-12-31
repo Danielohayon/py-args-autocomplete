@@ -10,6 +10,7 @@ back to a whole-text regex scrape (confidence="scraped") so Tab stays useful.
 from __future__ import annotations
 
 import re
+from typing import Iterator
 
 from py_args_autocomplete.parser.entries import split_entries
 from py_args_autocomplete.parser.normalize import normalize
@@ -26,6 +27,28 @@ def detect_dialect(text: str) -> str:
     if re.search(r"^(usage:|positional arguments:|optional arguments:|options:)", text, re.MULTILINE):
         return "argparse"
     return "unknown"
+
+
+def _exclusive_groups(usage: str, known_names: set) -> Iterator[tuple]:
+    """Read argparse's [--a | --b] and (--a | --b) usage groups."""
+    # Match outer delimiters only: a member can itself take a [VALUE].
+    stack = []
+    start = 0
+    for i, char in enumerate(usage):
+        if char in "[(":
+            if not stack:
+                start = i + 1
+            stack.append("]" if char == "[" else ")")
+        elif char in "])" and stack:
+            if stack.pop() != char:
+                return
+            if stack:
+                continue
+            parts = usage[start:i].split(" | ")
+            if len(parts) > 1:
+                names = tuple(part.strip().partition(" ")[0] for part in parts)
+                if known_names.issuperset(names):
+                    yield names
 
 
 def parse_help(text: str) -> CompletionSpec:
@@ -51,6 +74,9 @@ def parse_help(text: str) -> CompletionSpec:
                 continue
             seen_names.update(opt.names)
             spec.options.append(opt)
+
+    if split.usage and spec.dialect == "argparse" and seen_names:
+        spec.exclusive_groups = list(_exclusive_groups(split.usage, seen_names))
 
     if not spec.options:
         scraped = sorted(set(_SCRAPE_RE.findall(text)))

@@ -34,7 +34,7 @@ class CompletionResult:
 
 
 def _used_option_names(req: CompletionRequest, spec: CompletionSpec, args_start: int) -> set:
-    used = {"-h", "--help"}
+    used = set()
     for word in req.words[args_start:]:
         if not word.startswith("-"):
             continue
@@ -44,6 +44,11 @@ def _used_option_names(req: CompletionRequest, spec: CompletionSpec, args_start:
             used.update(opt.names)
         else:
             used.add(name)
+    # Usage shows just one spelling per option. The scan above includes
+    # every alias, so either spelling activates the group.
+    for group in spec.exclusive_groups:
+        if not used.isdisjoint(group):
+            used.update(group)
     return used
 
 
@@ -74,8 +79,10 @@ def complete(req: CompletionRequest, spec: CompletionSpec, args_start: int) -> C
         used = _used_option_names(req, spec, args_start)
         candidates = []
         for opt in spec.options:
+            if not used.isdisjoint(opt.names):
+                continue
             for name in opt.names:
-                if name in used or not name.startswith(cur):
+                if name in ("-h", "--help") or not name.startswith(cur):
                     continue
                 candidates.append((name, opt.help))
         return CompletionResult(candidates)
